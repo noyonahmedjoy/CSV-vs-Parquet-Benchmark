@@ -1,0 +1,158 @@
+{
+  "adult": {
+    "source_vs_csv": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "source_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "csv_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "status": "passed"
+  },
+  "covertype": {
+    "source_vs_csv": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "source_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "csv_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "status": "passed"
+  },
+  "california_housing": {
+    "source_vs_csv": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "source_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "csv_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "status": "passed"
+  },
+  "bike_sharing": {
+    "source_vs_csv": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "source_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "csv_vs_parquet": {
+      "row_count": true,
+      "column_count": true,
+      "column_names_and_order": true,
+      "logical_schema": true,
+      "missing_counts": true,
+      "missing_positions": true,
+      "duplicate_count": true,
+      "numerical_values_exact": true,
+      "categorical_values_exact": true,
+      "frame_equal": true
+    },
+    "status": "passed"
+  }
+}

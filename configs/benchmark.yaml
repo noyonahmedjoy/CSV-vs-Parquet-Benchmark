@@ -1,0 +1,103 @@
+project:
+  name: csv-parquet-benchmark
+  title: "Beyond Storage Efficiency: An Empirical Benchmark of CSV and Parquet for General-Purpose Tabular Machine Learning Workflows"
+
+paths:
+  raw_dir: data/raw
+  csv_dir: data/csv
+  parquet_dir: data/parquet
+  splits_dir: data/splits
+  metadata_dir: metadata
+  results_raw_dir: results/raw
+  results_processed_dir: results/processed
+  figures_dir: results/figures
+
+experiment:
+  random_seed: 42
+  test_size: 0.2
+  warmup_runs: 1
+  measured_runs: 10
+  cpu_threads: 1
+  timing_mode: warm-cache
+  formats: [csv, parquet]
+  model_families: [linear, random_forest]
+
+storage:
+  csv:
+    na_rep: ""
+    encoding: utf-8
+  parquet:
+    engine: pyarrow
+    compression: snappy
+
+models:
+  linear:
+    classification:
+      estimator: LogisticRegression
+      params: {C: 1.0, max_iter: 1000, random_state: 42}
+    regression:
+      estimator: LinearRegression
+      params: {n_jobs: 1}
+  random_forest:
+    classification:
+      estimator: RandomForestClassifier
+      params: {n_estimators: 100, random_state: 42, n_jobs: 1}
+    regression:
+      estimator: RandomForestRegressor
+      params: {n_estimators: 100, random_state: 42, n_jobs: 1}
+
+analysis:
+  confidence_level: 0.95
+  alpha: 0.05
+  bootstrap_resamples: 10000
+  primary_metric: total_time_s
+  secondary_metrics: [load_time_s, preprocess_time_s, train_time_s, predict_time_s, peak_rss_mb]
+  equivalence_margins:
+    accuracy: {type: absolute, value: 0.001}
+    f1_macro: {type: absolute, value: 0.001}
+    r2: {type: absolute, value: 0.001}
+    mae: {type: relative, value: 0.001}
+    rmse: {type: relative, value: 0.001}
+
+datasets:
+  adult:
+    raw_file: adult.csv
+    source: UCI Machine Learning Repository (id 2)
+    task: classification
+    target: income
+    expected_rows: 48842
+    expected_columns: 15
+    categorical_features: [workclass, education, marital-status, occupation, relationship, race, sex, native-country]
+    excluded_features: []
+  covertype:
+    raw_file: covertype.csv
+    source: UCI Machine Learning Repository (id 31)
+    task: classification
+    target: Cover_Type
+    expected_rows: 581012
+    expected_columns: 55
+    categorical_features: []
+    excluded_features: []
+  california_housing:
+    raw_file: california_housing.csv
+    source: scikit-learn fetch_california_housing (StatLib)
+    task: regression
+    target: MedHouseVal
+    expected_rows: 20640
+    expected_columns: 9
+    categorical_features: []
+    excluded_features: []
+  bike_sharing:
+    raw_file: bike_sharing.csv
+    source: UCI Machine Learning Repository (id 275, hourly data)
+    task: regression
+    target: cnt
+    expected_rows: 17379
+    expected_columns: 14
+    categorical_features: [season, mnth, hr, weekday, weathersit]
+    excluded_features: [dteday, casual, registered]
+
+excluded_datasets:
+  student_success:
+    raw_file: student_success_dataset_1M.csv
+    reason: Synthetic optional exploratory dataset with two targets and 565,241 missing values; excluded from the primary four-dataset experiment.

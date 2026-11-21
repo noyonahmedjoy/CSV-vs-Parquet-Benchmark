@@ -1,0 +1,38 @@
+{
+  "adult": {
+    "path": "data/splits/adult_split.npz",
+    "strategy": "stratified",
+    "random_seed": 42,
+    "test_size": 0.2,
+    "train_rows": 39073,
+    "test_rows": 9769,
+    "sha256": "911f10e11e23baae34da2f9834f50bdecfd3f894f4a0c810e706c22ee39f7c6f"
+  },
+  "covertype": {
+    "path": "data/splits/covertype_split.npz",
+    "strategy": "stratified",
+    "random_seed": 42,
+    "test_size": 0.2,
+    "train_rows": 464809,
+    "test_rows": 116203,
+    "sha256": "3aa54b8b03bef2a32b78b9629cc55b6a917b3bc40f8b69b83903e6243a1cb405"
+  },
+  "california_housing": {
+    "path": "data/splits/california_housing_split.npz",
+    "strategy": "random",
+    "random_seed": 42,
+    "test_size": 0.2,
+    "train_rows": 16512,
+    "test_rows": 4128,
+    "sha256": "4bfbd146ed48467f3edf48684a6c44e4ffdbe11f896f048164df1ac90f355596"
+  },
+  "bike_sharing": {
+    "path": "data/splits/bike_sharing_split.npz",
+    "strategy": "random",
+    "random_seed": 42,
+    "test_size": 0.2,
+    "train_rows": 13903,
+    "test_rows": 3476,
+    "sha256": "556ee2b596055bf4f4f703a650d138b030dd557349f33cb41fe91eb670ca8af1"
+  }
+}

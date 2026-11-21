@@ -1,0 +1,547 @@
+{
+  "adult": {
+    "raw_file": "adult.csv",
+    "raw_sha256": "7bf09a7484d84f92c7e69582078bb01b2f7c4862c8fb27990c0dd848a8a029f4",
+    "task": "classification",
+    "target": "income",
+    "feature_columns": [
+      "age",
+      "workclass",
+      "fnlwgt",
+      "education",
+      "education-num",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "native-country"
+    ],
+    "excluded_features": [],
+    "categorical_features": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ],
+    "profile": {
+      "rows": 48842,
+      "columns": 15,
+      "column_names": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "logical_schema": {
+        "age": "integer",
+        "workclass": "string",
+        "fnlwgt": "integer",
+        "education": "string",
+        "education-num": "integer",
+        "marital-status": "string",
+        "occupation": "string",
+        "relationship": "string",
+        "race": "string",
+        "sex": "string",
+        "capital-gain": "integer",
+        "capital-loss": "integer",
+        "hours-per-week": "integer",
+        "native-country": "string",
+        "income": "string"
+      },
+      "missing_by_column": {
+        "workclass": 2799,
+        "occupation": 2809,
+        "native-country": 857
+      },
+      "missing_total": 6465,
+      "duplicate_rows": 52,
+      "target_distribution": {
+        "<=50K": 37155,
+        ">50K": 11687
+      }
+    },
+    "cleaning": {
+      "missing_value_tokens": {
+        "workclass": {
+          "'?'": 1836,
+          "''": 963
+        },
+        "occupation": {
+          "'?'": 1843,
+          "''": 966
+        },
+        "native-country": {
+          "'?'": 583,
+          "''": 274
+        }
+      },
+      "missing_value_token_row_ranges": {
+        "workclass": {
+          "'?'": [
+            27,
+            32542
+          ],
+          "''": [
+            32565,
+            48838
+          ]
+        },
+        "occupation": {
+          "'?'": [
+            27,
+            32542
+          ],
+          "''": [
+            32565,
+            48838
+          ]
+        },
+        "native-country": {
+          "'?'": [
+            14,
+            32525
+          ],
+          "''": [
+            32580,
+            48826
+          ]
+        }
+      },
+      "question_mark_cells": 4262,
+      "empty_string_cells": 2203,
+      "raw_income_label_counts": {
+        "<=50K": 24720,
+        "<=50K.": 12435,
+        ">50K": 7841,
+        ">50K.": 3846
+      },
+      "duplicate_rows_raw_strings": 29,
+      "decisions": [
+        "Literal '?' (rows from the original adult.data portion) and empty strings (rows from the original adult.test portion) both mark unknown values in workclass, occupation and native-country; both are normalised to missing.",
+        "Income labels with a trailing period ('<=50K.', '>50K.') originate from the adult.test portion and are mapped to '<=50K' and '>50K'.",
+        "All 48,842 records are retained; duplicate rows are reported but not removed."
+      ],
+      "duplicate_rows_cleaned": 52,
+      "duplicate_policy": "retain"
+    },
+    "files": {
+      "csv": {
+        "path": "data/csv/adult.csv",
+        "sha256": "ce5feb731adaef81b15c3dc42dbe982fec8f47700711d60760bc752b4079bf9e",
+        "size_mb": 5.026872
+      },
+      "parquet": {
+        "path": "data/parquet/adult.parquet",
+        "sha256": "d7a7625a6046eea5719626019c328c4594c1eae3267190fa3882403863313217",
+        "size_mb": 0.501144
+      }
+    }
+  },
+  "covertype": {
+    "raw_file": "covertype.csv",
+    "raw_sha256": "405ba2dc36eeaed8ae55bf13df15bcb67c95b68ad1d2b9fc19532cdbb848a690",
+    "task": "classification",
+    "target": "Cover_Type",
+    "feature_columns": [
+      "Elevation",
+      "Aspect",
+      "Slope",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Horizontal_Distance_To_Roadways",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm",
+      "Horizontal_Distance_To_Fire_Points",
+      "Wilderness_Area1",
+      "Soil_Type1",
+      "Soil_Type2",
+      "Soil_Type3",
+      "Soil_Type4",
+      "Soil_Type5",
+      "Soil_Type6",
+      "Soil_Type7",
+      "Soil_Type8",
+      "Soil_Type9",
+      "Soil_Type10",
+      "Soil_Type11",
+      "Soil_Type12",
+      "Soil_Type13",
+      "Soil_Type14",
+      "Soil_Type15",
+      "Soil_Type16",
+      "Soil_Type17",
+      "Soil_Type18",
+      "Soil_Type19",
+      "Soil_Type20",
+      "Soil_Type21",
+      "Soil_Type22",
+      "Soil_Type23",
+      "Soil_Type24",
+      "Soil_Type25",
+      "Soil_Type26",
+      "Soil_Type27",
+      "Soil_Type28",
+      "Soil_Type29",
+      "Soil_Type30",
+      "Soil_Type31",
+      "Soil_Type32",
+      "Soil_Type33",
+      "Soil_Type34",
+      "Soil_Type35",
+      "Soil_Type36",
+      "Soil_Type37",
+      "Soil_Type38",
+      "Soil_Type39",
+      "Soil_Type40",
+      "Wilderness_Area2",
+      "Wilderness_Area3",
+      "Wilderness_Area4"
+    ],
+    "excluded_features": [],
+    "categorical_features": [],
+    "profile": {
+      "rows": 581012,
+      "columns": 55,
+      "column_names": [
+        "Elevation",
+        "Aspect",
+        "Slope",
+        "Horizontal_Distance_To_Hydrology",
+        "Vertical_Distance_To_Hydrology",
+        "Horizontal_Distance_To_Roadways",
+        "Hillshade_9am",
+        "Hillshade_Noon",
+        "Hillshade_3pm",
+        "Horizontal_Distance_To_Fire_Points",
+        "Wilderness_Area1",
+        "Soil_Type1",
+        "Soil_Type2",
+        "Soil_Type3",
+        "Soil_Type4",
+        "Soil_Type5",
+        "Soil_Type6",
+        "Soil_Type7",
+        "Soil_Type8",
+        "Soil_Type9",
+        "Soil_Type10",
+        "Soil_Type11",
+        "Soil_Type12",
+        "Soil_Type13",
+        "Soil_Type14",
+        "Soil_Type15",
+        "Soil_Type16",
+        "Soil_Type17",
+        "Soil_Type18",
+        "Soil_Type19",
+        "Soil_Type20",
+        "Soil_Type21",
+        "Soil_Type22",
+        "Soil_Type23",
+        "Soil_Type24",
+        "Soil_Type25",
+        "Soil_Type26",
+        "Soil_Type27",
+        "Soil_Type28",
+        "Soil_Type29",
+        "Soil_Type30",
+        "Soil_Type31",
+        "Soil_Type32",
+        "Soil_Type33",
+        "Soil_Type34",
+        "Soil_Type35",
+        "Soil_Type36",
+        "Soil_Type37",
+        "Soil_Type38",
+        "Soil_Type39",
+        "Soil_Type40",
+        "Wilderness_Area2",
+        "Wilderness_Area3",
+        "Wilderness_Area4",
+        "Cover_Type"
+      ],
+      "logical_schema": {
+        "Elevation": "integer",
+        "Aspect": "integer",
+        "Slope": "integer",
+        "Horizontal_Distance_To_Hydrology": "integer",
+        "Vertical_Distance_To_Hydrology": "integer",
+        "Horizontal_Distance_To_Roadways": "integer",
+        "Hillshade_9am": "integer",
+        "Hillshade_Noon": "integer",
+        "Hillshade_3pm": "integer",
+        "Horizontal_Distance_To_Fire_Points": "integer",
+        "Wilderness_Area1": "integer",
+        "Soil_Type1": "integer",
+        "Soil_Type2": "integer",
+        "Soil_Type3": "integer",
+        "Soil_Type4": "integer",
+        "Soil_Type5": "integer",
+        "Soil_Type6": "integer",
+        "Soil_Type7": "integer",
+        "Soil_Type8": "integer",
+        "Soil_Type9": "integer",
+        "Soil_Type10": "integer",
+        "Soil_Type11": "integer",
+        "Soil_Type12": "integer",
+        "Soil_Type13": "integer",
+        "Soil_Type14": "integer",
+        "Soil_Type15": "integer",
+        "Soil_Type16": "integer",
+        "Soil_Type17": "integer",
+        "Soil_Type18": "integer",
+        "Soil_Type19": "integer",
+        "Soil_Type20": "integer",
+        "Soil_Type21": "integer",
+        "Soil_Type22": "integer",
+        "Soil_Type23": "integer",
+        "Soil_Type24": "integer",
+        "Soil_Type25": "integer",
+        "Soil_Type26": "integer",
+        "Soil_Type27": "integer",
+        "Soil_Type28": "integer",
+        "Soil_Type29": "integer",
+        "Soil_Type30": "integer",
+        "Soil_Type31": "integer",
+        "Soil_Type32": "integer",
+        "Soil_Type33": "integer",
+        "Soil_Type34": "integer",
+        "Soil_Type35": "integer",
+        "Soil_Type36": "integer",
+        "Soil_Type37": "integer",
+        "Soil_Type38": "integer",
+        "Soil_Type39": "integer",
+        "Soil_Type40": "integer",
+        "Wilderness_Area2": "integer",
+        "Wilderness_Area3": "integer",
+        "Wilderness_Area4": "integer",
+        "Cover_Type": "integer"
+      },
+      "missing_by_column": {},
+      "missing_total": 0,
+      "duplicate_rows": 0,
+      "target_distribution": {
+        "1": 211840,
+        "2": 283301,
+        "3": 35754,
+        "4": 2747,
+        "5": 9493,
+        "6": 17367,
+        "7": 20510
+      }
+    },
+    "cleaning": {
+      "decisions": [
+        "No cleaning required; all columns are numeric with no missing values.",
+        "The original column order (Wilderness_Area1, Soil_Type1-40, Wilderness_Area2-4) is preserved; 54 input features are kept as int64."
+      ],
+      "duplicate_rows_cleaned": 0,
+      "duplicate_policy": "retain"
+    },
+    "files": {
+      "csv": {
+        "path": "data/csv/covertype.csv",
+        "sha256": "5ddce7059baca33a69c5d10fc946310a5a8be40b11f201802e24400774ed0f65",
+        "size_mb": 71.687759
+      },
+      "parquet": {
+        "path": "data/parquet/covertype.parquet",
+        "sha256": "6679d7ece0879e72b9dd48f156e53ed94fd626feba08ed0a01ae392d2c87186e",
+        "size_mb": 6.921641
+      }
+    }
+  },
+  "california_housing": {
+    "raw_file": "california_housing.csv",
+    "raw_sha256": "7192af0bf33e94141194cfd91958c62d66262dc40c07cc2e6fbe0b2d02b0e1b3",
+    "task": "regression",
+    "target": "MedHouseVal",
+    "feature_columns": [
+      "MedInc",
+      "HouseAge",
+      "AveRooms",
+      "AveBedrms",
+      "Population",
+      "AveOccup",
+      "Latitude",
+      "Longitude"
+    ],
+    "excluded_features": [],
+    "categorical_features": [],
+    "profile": {
+      "rows": 20640,
+      "columns": 9,
+      "column_names": [
+        "MedInc",
+        "HouseAge",
+        "AveRooms",
+        "AveBedrms",
+        "Population",
+        "AveOccup",
+        "Latitude",
+        "Longitude",
+        "MedHouseVal"
+      ],
+      "logical_schema": {
+        "MedInc": "float",
+        "HouseAge": "float",
+        "AveRooms": "float",
+        "AveBedrms": "float",
+        "Population": "float",
+        "AveOccup": "float",
+        "Latitude": "float",
+        "Longitude": "float",
+        "MedHouseVal": "float"
+      },
+      "missing_by_column": {},
+      "missing_total": 0,
+      "duplicate_rows": 0,
+      "target_distribution": {
+        "mean": 2.0685581690891475,
+        "std": 1.1539561587441385,
+        "min": 0.14999,
+        "median": 1.797,
+        "max": 5.00001
+      }
+    },
+    "cleaning": {
+      "decisions": [
+        "No cleaning required; all columns are numeric with no missing values."
+      ],
+      "duplicate_rows_cleaned": 0,
+      "duplicate_policy": "retain"
+    },
+    "files": {
+      "csv": {
+        "path": "data/csv/california_housing.csv",
+        "sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "size_mb": 1.80736
+      },
+      "parquet": {
+        "path": "data/parquet/california_housing.parquet",
+        "sha256": "008657a9adfe78173969c8e14ad495de334ead78541a068db497ac939fe8e286",
+        "size_mb": 0.773587
+      }
+    }
+  },
+  "bike_sharing": {
+    "raw_file": "bike_sharing.csv",
+    "raw_sha256": "f52d7db575d4d8dd4633ab1e39d501e8cc77fc9e2f3352802afbfd0e8cb5bafa",
+    "task": "regression",
+    "target": "cnt",
+    "feature_columns": [
+      "season",
+      "yr",
+      "mnth",
+      "hr",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weathersit",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed"
+    ],
+    "excluded_features": [
+      "dteday",
+      "casual",
+      "registered"
+    ],
+    "categorical_features": [
+      "season",
+      "mnth",
+      "hr",
+      "weekday",
+      "weathersit"
+    ],
+    "profile": {
+      "rows": 17379,
+      "columns": 14,
+      "column_names": [
+        "dteday",
+        "season",
+        "yr",
+        "mnth",
+        "hr",
+        "holiday",
+        "weekday",
+        "workingday",
+        "weathersit",
+        "temp",
+        "atemp",
+        "hum",
+        "windspeed",
+        "cnt"
+      ],
+      "logical_schema": {
+        "dteday": "string",
+        "season": "integer",
+        "yr": "integer",
+        "mnth": "integer",
+        "hr": "integer",
+        "holiday": "integer",
+        "weekday": "integer",
+        "workingday": "integer",
+        "weathersit": "integer",
+        "temp": "float",
+        "atemp": "float",
+        "hum": "float",
+        "windspeed": "float",
+        "cnt": "integer"
+      },
+      "missing_by_column": {},
+      "missing_total": 0,
+      "duplicate_rows": 0,
+      "target_distribution": {
+        "mean": 189.46308763450142,
+        "std": 181.38759909186476,
+        "min": 1.0,
+        "median": 142.0,
+        "max": 977.0
+      }
+    },
+    "cleaning": {
+      "leakage_columns_present_in_raw": [],
+      "decisions": [
+        "casual and registered sum to cnt and are always excluded from features; the UCI export used here does not contain them.",
+        "dteday is stored as an ISO date string and excluded from predictors: its calendar information is already encoded by yr, mnth, weekday, holiday and workingday, and as a 731-level identifier it would let the random split share day-level information between training and test rows.",
+        "season, mnth, hr, weekday and weathersit are coded categories and are one-hot encoded."
+      ],
+      "duplicate_rows_cleaned": 0,
+      "duplicate_policy": "retain"
+    },
+    "files": {
+      "csv": {
+        "path": "data/csv/bike_sharing.csv",
+        "sha256": "1985afd33710b71ec4170b06a3604b3cea1e15dd9e584c54f448f5374dcf8717",
+        "size_mb": 0.900987
+      },
+      "parquet": {
+        "path": "data/parquet/bike_sharing.parquet",
+        "sha256": "4bdf12c4777e5205fe14d348cacb4efbde78d6068c82f597901143de688fabee",
+        "size_mb": 0.093779
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "adult.csv": {
+    "sha256": "7bf09a7484d84f92c7e69582078bb01b2f7c4862c8fb27990c0dd848a8a029f4",
+    "bytes": 5340443
+  },
+  "covertype.csv": {
+    "sha256": "405ba2dc36eeaed8ae55bf13df15bcb67c95b68ad1d2b9fc19532cdbb848a690",
+    "bytes": 75751077
+  },
+  "california_housing.csv": {
+    "sha256": "7192af0bf33e94141194cfd91958c62d66262dc40c07cc2e6fbe0b2d02b0e1b3",
+    "bytes": 1915795
+  },
+  "bike_sharing.csv": {
+    "sha256": "f52d7db575d4d8dd4633ab1e39d501e8cc77fc9e2f3352802afbfd0e8cb5bafa",
+    "bytes": 962133
+  }
+}
