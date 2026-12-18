@@ -1,18 +1,18 @@
 # Beyond Storage Efficiency: CSV vs Parquet for Tabular Machine Learning
 
-An empirical, reproducible benchmark of how the on-disk file format (CSV or Apache Parquet) affects general-purpose tabular machine-learning workflows on a CPU-only machine: storage, data loading, preprocessing, model training, memory, and predictive performance.
+An empirical benchmark of how CSV and Snappy-compressed PyArrow Parquet affect data loading, preprocessing, model training, peak process memory, and predictive performance for Logistic Regression, Linear Regression, and Random Forest on one Windows machine. The measured scope is four datasets: Adult, Covertotype, California Housing, and Bike Sharing, using warm-cache, single-threaded pandas reads.
 
 > **Status:** the full benchmark has been run once on a single Windows machine: 176 runs (160 measured + 16 warm-up), with no failures. The results below come from that run and apply only to that machine and configuration. The manuscript in `paper/` is a draft that has not been submitted or peer-reviewed.
 
 ## Research motivation
 
-Parquet is often recommended over CSV because its files are smaller. Practitioners care about more than storage, though. A file format can affect how long it takes to get from a file to a trained model, how much memory the workflow uses, and whether the trained model is exactly the same. This project measures the whole workflow, with both formats produced from the same validated source data, so that any difference can be attributed to the format and not to the data.
+Parquet is often recommended over CSV because its files are smaller. Practitioners also care about loading, preprocessing, training, memory, and predictive results. This project measures those stages for four datasets and the configured Logistic Regression/Linear Regression and Random Forest models, with both formats produced from the same validated source data. It does not claim that the result represents every tabular ML workflow or hardware configuration.
 
 ## Research questions
 
 1. **RQ1 – Storage:** How much smaller are Snappy-compressed Parquet files than equivalent CSV files for typical tabular ML datasets?
 2. **RQ2 – Loading:** Does reading Parquet into a pandas DataFrame take a different amount of time than reading the equivalent CSV, under a warm OS file cache and single-threaded execution?
-3. **RQ3 – End-to-end pipeline:** Does the file format measurably change total pipeline time (loading + preprocessing + training) for linear and Random Forest models?
+3. **RQ3 – Total pipeline time:** Does the file format measurably change total pipeline time for Logistic Regression/Linear Regression and Random Forest on the four datasets? Here, total pipeline time means loading + preprocessing + training; prediction time is measured separately and excluded.
 4. **RQ4 – Memory:** Does the format change peak process memory?
 5. **RQ5 – Predictive performance:** Are model predictions and metrics equivalent across formats within a margin fixed in advance?
 
@@ -20,7 +20,7 @@ Parquet is often recommended over CSV because its files are smaller. Practitione
 
 | Setting | Value |
 |---|---|
-| Scope | General-purpose tabular ML |
+| Scope | Adult, Covertype, California Housing, and Bike Sharing |
 | Environment | Local Windows machine, CPU only |
 | Datasets | 4 primary datasets |
 | Formats | CSV, Parquet (PyArrow engine, Snappy compression) |
@@ -158,11 +158,11 @@ In all 8 groups the Parquet runs had a higher peak process memory (BH-adjusted p
 - **Small datasets:** about 8–11 MB more (+2–7%).
 - **Covertype:** about 267 MB more (1,497 → 1,764 MB for linear; 2,041 → 2,309 MB for Random Forest; +13–18%).
 
-The loaded DataFrames themselves were the same size in both formats (for example, 243.8 MB for Covertype). The extra peak most plausibly comes from the Arrow table existing alongside the pandas DataFrame during conversion, plus PyArrow's own memory pool. This explanation was not measured directly.
+The loaded DataFrames themselves were the same size in both formats (for example, 243.8 MB for Covertype). The plausible explanation for the higher peak is that the Arrow table may exist alongside the pandas DataFrame during conversion, together with PyArrow's memory pool. This mechanism was not directly measured. Peak process memory is reported as an approximate Windows working-set measurement.
 
 ### RQ5 – Predictive performance
 
-In every group, predictions were bit-identical (same SHA-256) across formats and across all 10 repetitions, and every metric difference was exactly 0. Every metric is therefore equivalent within the margins fixed in advance; with zero variance this is a deterministic bound check, not a TOST. Mean test metrics:
+For these four datasets and the configured Logistic Regression/Linear Regression and Random Forest models, predictions were bit-identical across measured CSV/Parquet pairs and all 10 repetitions in every dataset-model group, and every metric difference was exactly 0. Every metric is therefore equivalent within the margins fixed in advance; with zero variance this is a deterministic bound check, not a TOST. Mean test metrics:
 
 | Dataset | Linear | Random Forest |
 |---|---|---|
@@ -173,25 +173,22 @@ In every group, predictions were bit-identical (same SHA-256) across formats and
 
 ### Interpretation
 
-On this setup, choosing Parquet over CSV saved 57–90% of storage and changed nothing about model results. Its effect on loading time was small in absolute terms and could go either way, and it had no detectable effect on total pipeline time. It did cost some extra peak memory. Storage efficiency was the only consistent benefit. These conclusions are tied to warm-cache, single-threaded pandas reads of whole files; see the limitations below.
+On this setup, choosing Snappy-compressed PyArrow Parquet over CSV saved 57–90% of storage across the four datasets. Across the measured CSV/Parquet pairs for these datasets and Logistic Regression/Linear Regression and Random Forest, predictions and metrics were identical. Its loading effect was small in absolute terms and could go either way, and no detectable total pipeline-time difference was observed. Total pipeline time means loading + preprocessing + training; prediction time was measured separately and excluded. Parquet also cost some extra approximate Windows peak process memory. Storage efficiency was the only consistently favorable difference observed. These conclusions are limited to one Windows machine, warm-cache, single-threaded pandas/PyArrow reads of whole files.
 
-## Installation
+## Fresh-clone setup
 
-The project uses the existing Conda environment `csv-parquet` (Python 3.11). Pinned versions are in `requirements.txt`.
+A fresh clone does not include the ignored raw data, generated CSV/Parquet files, results, or figures. From an empty folder, run the setup commands in order:
 
 ```bash
+git clone https://github.com/noyonahmedjoy/CSV-vs-Parquet-Benchmark.git
+cd CSV-vs-Parquet-Benchmark
+conda create -n csv-parquet python=3.11 -y
 conda activate csv-parquet
-```
-
-```bash
 pip install -r requirements.txt
-```
-
-```bash
 pip install -e . --no-deps
 ```
 
-The editable install makes the `csv_parquet_benchmark` package importable from `scripts/` and `tests/`. `ucimlrepo` is needed only by `scripts/download_datasets.py`.
+The pinned dependencies are in `requirements.txt`. The editable install makes the `csv_parquet_benchmark` package importable from `scripts/` and `tests/`. `ucimlrepo` is included in `requirements.txt` and is needed by `scripts/download_datasets.py`.
 
 ## Usage
 
@@ -295,6 +292,7 @@ paper/manuscript.md             manuscript draft
 - Four small-to-medium datasets (under 100 MB as CSV). Findings may not extend to much larger, wider or nested data, or to column-subset reads where Parquet's columnar layout matters most.
 - Only pandas readers are tested, with default options apart from explicit missing-value handling. Polars, DuckDB and typed CSV reading are out of scope.
 - Adult duplicate rows are kept and may fall on both sides of the split. This affects both formats identically.
+- Adult Random Forest Parquet loading had two high outlier runs, approximately 0.100 s and 0.115 s, while the Parquet median was approximately 0.035 s. These runs were retained in all statistics. The median paired difference remained small, approximately 0.0011 s, but the bootstrap confidence interval upper bound was widened by these outliers.
 
 ## Citation
 
@@ -303,10 +301,10 @@ The paper has not been published or peer-reviewed. Until it is, please cite the 
 ```bibtex
 @software{csv_parquet_benchmark,
   title  = {Beyond Storage Efficiency: An Empirical Benchmark of CSV and Parquet for General-Purpose Tabular Machine Learning Workflows},
-  author = {Author Name},
+  author = {Noyon Ahmed Joy},
   year   = {2026},
   note   = {Software and experimental protocol; manuscript in preparation},
-  url    = {https://github.com/<user>/CSV-vs-Parquet-Benchmark}
+  url    = {https://github.com/noyonahmedjoy/CSV-vs-Parquet-Benchmark}
 }
 ```
 
